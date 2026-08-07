@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Defend Your Castle</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🏰</text></svg>">
+</head>
+<body>
+
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <!-- ============ In-game HUD ============ -->
+  <div id="hud" class="layer hidden">
+    <div class="hud-row">
+      <div class="hud-box" id="hud-castle">
+        <span class="hud-label">CASTLE</span>
+        <div class="bar"><div class="bar-fill hp" id="hp-fill"></div><span class="bar-text" id="hp-text">300 / 300</span></div>
+      </div>
+      <div class="hud-box" id="hud-mana">
+        <span class="hud-label">MANA</span>
+        <div class="bar"><div class="bar-fill mana" id="mana-fill"></div><span class="bar-text" id="mana-text">100 / 100</span></div>
+      </div>
+      <div class="hud-box hud-stat"><span class="hud-label">WAVE</span><span class="hud-value" id="wave-text">1</span></div>
+      <div class="hud-box hud-stat"><span class="hud-label">GOLD</span><span class="hud-value gold" id="gold-text">0</span></div>
+      <div class="hud-box hud-stat"><span class="hud-label">SCORE</span><span class="hud-value" id="score-text">0</span></div>
+      <button class="icon-btn" id="pause-btn" title="Pause (Esc)">II</button>
+    </div>
+
+    <div id="spellbar"></div>
+    <div id="wave-banner" class="banner"></div>
+  </div>
+
+  <!-- ============ Title screen ============ -->
+  <div id="title" class="layer screen">
+    <div class="panel wide">
+      <h1 class="logo">Defend<span>Your</span>Castle</h1>
+      <p class="tagline">They are coming. Pick them up. Throw them away.</p>
+
+      <div class="howto">
+        <div class="howto-item"><b>Grab &amp; Fling</b><span>Click and drag an attacker, then let go. The harder the throw, the deadlier the landing.</span></div>
+        <div class="howto-item"><b>Off the Edge</b><span>Hurl them past the right side of the screen for an instant kill.</span></div>
+        <div class="howto-item"><b>Spend Your Gold</b><span>Between waves, hire archers and wizards, reinforce the walls, and learn spells.</span></div>
+        <div class="howto-item"><b>Cast Spells</b><span>Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> (or click the spell bar) and click the battlefield to unleash them.</span></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary big" id="start-btn">Begin the Siege</button>
+      </div>
+
+      <div class="best-line" id="best-line"></div>
+
+      <div class="settings-row">
+        <label>Sound <input type="range" id="sfx-slider" min="0" max="100" value="70"></label>
+        <label>Music <input type="range" id="music-slider" min="0" max="100" value="35"></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Shop / between waves ============ -->
+  <div id="shop" class="layer screen hidden">
+    <div class="panel widest">
+      <div class="shop-head">
+        <div>
+          <h2 id="shop-title">Wave 1 Survived</h2>
+          <p class="sub" id="shop-sub"></p>
+        </div>
+        <div class="purse">
+          <span class="purse-label">GOLD</span>
+          <span class="purse-value gold" id="shop-gold">0</span>
+        </div>
+      </div>
+      <div id="shop-grid" class="shop-grid"></div>
+      <div class="btn-row">
+        <button class="btn primary big" id="next-wave-btn">Next Wave <span class="hint">(Enter)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Pause ============ -->
+  <div id="pause" class="layer screen hidden">
+    <div class="panel">
+      <h2>Paused</h2>
+      <div class="btn-row col">
+        <button class="btn primary" id="resume-btn">Resume</button>
+        <button class="btn" id="quit-btn">Abandon Castle</button>
+      </div>
+      <div class="settings-row">
+        <label>Sound <input type="range" id="sfx-slider2" min="0" max="100" value="70"></label>
+        <label>Music <input type="range" id="music-slider2" min="0" max="100" value="35"></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ Game over ============ -->
+  <div id="gameover" class="layer screen hidden">
+    <div class="panel">
+      <h2 class="doom">The Castle Has Fallen</h2>
+      <div class="stats" id="go-stats"></div>
+      <div class="btn-row col">
+        <button class="btn primary big" id="retry-btn">Rebuild &amp; Try Again</button>
+        <button class="btn" id="menu-btn">Main Menu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/upgrades.js"></script>
+<script src="js/entities.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
